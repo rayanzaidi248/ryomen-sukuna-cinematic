@@ -1,0 +1,77 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.sukunaImage{
+    width: 100%;
+    height: 100vh;
+    background-image: url(../assets/images/Sukuna.gif);
+    background-size: cover;
+    background-position: center;
+    background-repeat:no-repeat;
+    filter: brightness(0.65);
+    
+    position: relative;
+
+    animation-name: cinematicMovement;
+    animation-duration: 12s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+
+    
+}
+
+.sukunaImage::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 20%,
+        rgba(220, 20, 60, 0.6),
+        transparent 75%
+    );
+    filter: blur(20px);
+    pointer-events: none;
+
+    animation-name: auraPulse;
+    animation-duration: 3s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+@keyframes cinematicMovement{
+    0%{
+        transform: translateX(0px) translateY(0px) scale(1.05);
+    }
+    25%{
+        transform: translateX(10px) translateY(-5px) scale(1.07);
+    }
+    50%{
+        transform: translateX(0px) translateY(-10px) scale(1.08);
+    }
+    75%{
+        transform: translateX(-10px) translateY(5px) scale(1.07);
+    }
+    100%{
+        transform: translateX(0px) translateY(0px) scale(1.05);
+    }
+
+}
+@keyframes auraPulse{
+    0%{
+        opacity: 0.3;
+        filter: blur(20px);
+    }
+    50%{
+        opacity: 0.9;
+        filter: blur(35px);
+    }
+    100%{
+        opacity: 0.3;
+        filter: blur(20px);
+    }
+}
