@@ -1,1 +1,3 @@
-console.log("Malevolent Shrine Activated");
+const particleElement = document.getElementById("particle");
+
+const canvasContext = element.getContext("2d");

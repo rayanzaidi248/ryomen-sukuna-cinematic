@@ -43,6 +43,15 @@
     animation-iteration-count: infinite;
 }
 
+#particles{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
 @keyframes cinematicMovement{
     0%{
         transform: translateX(0px) translateY(0px) scale(1.05);
