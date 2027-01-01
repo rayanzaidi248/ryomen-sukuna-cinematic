@@ -2,7 +2,8 @@ const particleElement = document.getElementById("particles");
 
 const canvasContext = particleElement.getContext("2d");
 
-
+//These arrays will be used to store an object for each type
+//They will then be used to draw each of those objects
 const particleArray = [];
 
 const flameArray = [];
@@ -14,7 +15,7 @@ particleElement.width = window.innerWidth;
 
 particleElement.height = window.innerHeight;
 
-
+//We push an slash object pretty much here
 function dismantle(event){
 
     dismantleArray.push({
@@ -51,7 +52,7 @@ for (let i = 0; i < 130; i++) {
   });
 }
 
-function animateParticle() {
+function animate() {
   canvasContext.clearRect(0, 0, particleElement.width, particleElement.height);
 
   for (const particle of particleArray) {
@@ -191,8 +192,8 @@ function animateParticle() {
 
   }
 
-  requestAnimationFrame(animateParticle);
+  requestAnimationFrame(animate);
 }
-animateParticle();
+animate();
 
 
