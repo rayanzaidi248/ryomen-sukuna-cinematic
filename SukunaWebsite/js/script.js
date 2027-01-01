@@ -175,6 +175,7 @@ function animateParticle() {
     canvasContext.lineWidth = dismantleArray[i].width;
     canvasContext.shadowColor = "crimson";
     canvasContext.shadowBlur = 20;
+    canvasContext.globalAlpha = dismantleArray[i].life;
     canvasContext.stroke();
 
     //Removing the slash after it is created (Work In Progress)
