@@ -183,6 +183,11 @@ function animateParticle() {
 
     dismantleArray[i].life = dismantleArray[i].life - 0.04;
 
+    if(dismantleArray[i].life <= 0){
+      dismantleArray.splice(i,1);
+      i--;
+    }
+
   }
 
   requestAnimationFrame(animateParticle);
