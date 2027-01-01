@@ -2,15 +2,32 @@ const particleElement = document.getElementById("particles");
 
 const canvasContext = particleElement.getContext("2d");
 
-//const dismantleListener = document.addEventListener("eventName", function)
 
 const particleArray = [];
 
 const flameArray = [];
 
+const dismantleArray = [];
+
+
 particleElement.width = window.innerWidth;
 
 particleElement.height = window.innerHeight;
+
+
+function dismantle(event){
+
+    dismantleArray.push({
+       x: event.clientX,
+       y: event.clientY,
+       length: 300,
+       angle: Math.random() * Math.PI,
+       life: 1,
+       width: 5
+    })
+}
+
+document.addEventListener("click", dismantle);
 
 for (let i = 0; i < 100; i++) {
   particleArray.push({
@@ -133,6 +150,43 @@ function animateParticle() {
   canvasContext.globalCompositeOperation = "source-over";
   canvasContext.globalAlpha = 1;
 
+  for(let i = 0; i < dismantleArray.length; i++){
+
+    //Creating offset with slashes (slashes don't go the same direction it is random)
+    let halflength = dismantleArray[i].length / 2;
+    let horizontaloff = Math.cos(dismantleArray[i].angle) * halflength;
+    let verticaloff = Math.sin(dismantleArray[i].angle) * halflength;
+
+    //Finding the start point and end point of each slash
+
+    let startx = dismantleArray[i].x - horizontaloff;
+    let starty = dismantleArray[i].y - verticaloff;
+    
+    let endx = dismantleArray[i].x + horizontaloff;
+    let endy = dismantleArray[i].y + verticaloff;
+
+    canvasContext.beginPath();
+    
+    //Creating the slash
+    canvasContext.moveTo(startx, starty);
+    canvasContext.lineTo(endx, endy);
+    
+    canvasContext.strokeStyle = "white";
+    canvasContext.lineWidth = dismantleArray[i].width;
+    canvasContext.shadowColor = "crimson";
+    canvasContext.shadowBlur = 20;
+    canvasContext.stroke();
+
+    //Removing the slash after it is created (Work In Progress)
+    canvasContext.globalAlpha = 1;
+    canvasContext.shadowBlur = 0;
+
+    dismantleArray[i].life = dismantleArray[i].life - 0.04;
+
+  }
+
   requestAnimationFrame(animateParticle);
 }
 animateParticle();
+
+
